@@ -4,27 +4,30 @@ build-backend = "hatchling.build"
 
 [project]
 name = "webcite-haystack"
-version = "0.1.0"
-description = "Haystack components for Webcite: parse documents to Markdown, search sources, and verify claims with citations bound to source passages."
+version = "0.1.1"
+description = "Webcite reads documents into Markdown with page and cell positions, checks every claim against sources, and cites the exact evidence, with each citation bound to the quoted passage and figures and numbers checked. Haystack components."
 readme = "README.md"
 license = "MIT"
 license-files = ["LICENSE"]
 requires-python = ">=3.10"
 authors = [{ name = "Webcite" }]
-keywords = ["haystack", "webcite", "pdf-to-markdown", "document-parsing", "ocr", "claim-verification", "fact-checking", "citations", "web-search", "rag"]
+keywords = ["haystack", "webcite", "pdf-to-markdown", "document-parsing", "ocr", "claim-verification", "fact-checking", "citations", "web-search", "rag", "source-attribution", "evidence-layer"]
 classifiers = [
   "Development Status :: 4 - Beta",
   "Intended Audience :: Developers",
   "License :: OSI Approved :: MIT License",
   "Programming Language :: Python :: 3",
   "Programming Language :: Python :: 3 :: Only",
+  "Topic :: Scientific/Engineering :: Artificial Intelligence",
+  "Topic :: Software Development :: Libraries :: Python Modules",
   "Typing :: Typed",
 ]
 dependencies = ["haystack-ai>=2.9.0,<3.0.0", "webcite>=0.1.0,<0.2.0"]
 
 [project.urls]
 Homepage = "https://webcite.co"
-Documentation = "https://github.com/strategyconnect/webcite-haystack#readme"
+Documentation = "https://webcite.co/api-docs"
+Pricing = "https://webcite.co/pricing"
 Repository = "https://github.com/strategyconnect/webcite-haystack"
 Issues = "https://github.com/strategyconnect/webcite-haystack/issues"
 

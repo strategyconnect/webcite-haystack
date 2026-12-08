@@ -1,17 +1,6 @@
 # webcite-haystack
 
-[Haystack](https://haystack.deepset.ai) components for [Webcite](https://webcite.co), one evidence
-suite for AI apps and agents: document parsing and OCR to Markdown, claim verification with
-verdicts, citations bound to source passages, and source search.
-
-| Component | Import | What it does | Credits |
-|---|---|---|---|
-| `WebciteDocumentConverter` | `haystack_integrations.components.converters.webcite` | PDFs, scans, images, spreadsheets and office files (paths, `ByteStream`s or `https://` URLs) to Markdown `Document`s | Per page, at cost; upload is free |
-| `WebciteWebSearch` | `haystack_integrations.components.websearch.webcite` | Sources for a query as `Document`s (passage as content; URL, title, stance in `meta`) and `links` | 2 per search |
-| `WebciteClaimVerifier` | `haystack_integrations.components.verifiers.webcite` | A verdict per claim, with the citations it rests on as `Document`s | 4 per claim |
-
-Prices are on [webcite.co/pricing](https://webcite.co/pricing). The Free plan includes 100
-credits, renewing every 30 days while credits remain.
+Webcite ([webcite.co](https://webcite.co)) reads documents, checks every claim against sources, and cites the exact evidence. It turns PDFs, scans, spreadsheets and office files into Markdown with page and cell positions, binds each citation to the quoted passage, and checks figures and numbers. This package provides [Haystack](https://haystack.deepset.ai) components for the [Webcite API](https://webcite.co/api-docs).
 
 ## Install
 
@@ -23,29 +12,7 @@ export WEBCITE_API_KEY=...   # create one at https://webcite.co/api-keys
 Python 3.10 or newer, Haystack 2.x. The key is read through a Haystack `Secret`
 (`Secret.from_env_var("WEBCITE_API_KEY")` by default), so pipelines serialize without it.
 
-## Convert documents to Markdown
-
-```python
-from haystack_integrations.components.converters.webcite import WebciteDocumentConverter
-
-converter = WebciteDocumentConverter()            # mode="lite" for the faster, cheaper read
-docs = converter.run(sources=["https://www.irs.gov/pub/irs-pdf/fw9.pdf"])["documents"]
-print(docs[0].meta)
-print(docs[0].content.splitlines()[0])
-```
-
-Output for page 1 of the form, from the response recorded from the API
-([webcite.co/samples/doc-irs-w9.json](https://webcite.co/samples/doc-irs-w9.json)):
-
-```text
-{'source': 'https://www.irs.gov/pub/irs-pdf/fw9.pdf', 'state': 'complete', 'pages': 1, 'credits': 0.4966}
-Form **W-9**
-```
-
-Check `meta["state"]`: anything other than `complete` comes with `meta["reason"]` naming what was
-not read. The request stays open until every page is read; there is no job to poll.
-
-## Verify claims
+## First call
 
 ```python
 from haystack_integrations.components.verifiers.webcite import WebciteClaimVerifier
@@ -69,6 +36,42 @@ inconclusive https://www.britannica.com/question/Can-you-see-the-Great-Wall-of-C
 Each document's content is the source passage the citation is bound to. Pass `source_urls` to
 check claims against given pages instead of a web search. `verdicts[i]["response"]` keeps the full
 API response.
+
+A verification costs 4 credits. Pricing: the Free plan is $0 with 100 credits, renewing every 30 days while credits remain. Builder is $20 per month with 500 credits per month and $0.04 per additional credit. See [webcite.co/pricing](https://webcite.co/pricing).
+
+## Who makes Webcite
+
+Webcite is built by StrategyConnect (StrategyConnect FZCO, Dubai). Marvin and Webcite are both products of StrategyConnect. [Marvin](https://consultmarvin.com) is the team's strategy agent harness. Webcite is the evidence layer. Webcite (webcite.co) is not affiliated with WebCite, the web archiving service at webcitation.org.
+
+## What is in the package
+
+| Component | Import | What it does | Credits |
+|---|---|---|---|
+| `WebciteDocumentConverter` | `haystack_integrations.components.converters.webcite` | PDFs, scans, images, spreadsheets and office files (paths, `ByteStream`s or `https://` URLs) to Markdown `Document`s | Per page, at cost; upload is free |
+| `WebciteWebSearch` | `haystack_integrations.components.websearch.webcite` | Sources for a query as `Document`s (passage as content; URL, title, stance in `meta`) and `links` | 2 per search |
+| `WebciteClaimVerifier` | `haystack_integrations.components.verifiers.webcite` | A verdict per claim, with the citations it rests on as `Document`s | 4 per claim |
+
+## Convert documents to Markdown
+
+```python
+from haystack_integrations.components.converters.webcite import WebciteDocumentConverter
+
+converter = WebciteDocumentConverter()            # mode="lite" for the faster, cheaper read
+docs = converter.run(sources=["https://www.irs.gov/pub/irs-pdf/fw9.pdf"])["documents"]
+print(docs[0].meta)
+print(docs[0].content.splitlines()[0])
+```
+
+Output for page 1 of the form, from the response recorded from the API
+([webcite.co/samples/doc-irs-w9.json](https://webcite.co/samples/doc-irs-w9.json)):
+
+```text
+{'source': 'https://www.irs.gov/pub/irs-pdf/fw9.pdf', 'state': 'complete', 'pages': 1, 'credits': 0.4966}
+Form **W-9**
+```
+
+Check `meta["state"]`: anything other than `complete` comes with `meta["reason"]` naming what was
+not read. The request stays open until every page is read; there is no job to poll.
 
 ## Search sources
 
