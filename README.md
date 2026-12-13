@@ -33,11 +33,20 @@ contradicts https://www.nasa.gov/image-article/great-wall/
 inconclusive https://www.britannica.com/question/Can-you-see-the-Great-Wall-of-China-from-space
 ```
 
-Each document's content is the source passage the citation is bound to. Pass `source_urls` to
+Each document's content is the source passage the citation is bound to. When the API returns a
+passage link, `doc.meta["deep_link"]` holds it: the page URL with a text fragment that opens the
+page at that passage. Pass `source_urls` to
 check claims against given pages instead of a web search. `verdicts[i]["response"]` keeps the full
 API response.
 
 A verification costs 4 credits. Pricing: the Free plan is $0 with 100 credits, renewing every 30 days while credits remain. Builder is $20 per month with 500 credits per month and $0.04 per additional credit. See [webcite.co/pricing](https://webcite.co/pricing).
+
+## Measured results
+
+- [Citation-resolves benchmark](https://webcite.co/benchmarks/citation-resolves): four AI models with web search wrote short reports carrying 1,266 citations on 7 December 2026. 1,004 opened as readable text, 4 were dead links, and 441 opened on a page that stated every fact in the sentence it was cited for.
+- [Number-check benchmark](https://webcite.co/benchmarks/number-checks): a published set of 40 PDFs with 45 planted errors. The document check flagged 3 of 45 on 7 December 2026 and 45 of 45 on 8 December, after a fix. Webcite wrote the documents and wrote the checks after seeing them; the PDFs, answer key and scoring script are public.
+- [Citation accuracy benchmark](https://webcite.co/benchmarks/citation-accuracy): 448 labelled citations for testing whether a quote is in its source.
+- In its own full run, Webcite scored 91.74 overall on [ParseBench 2](https://webcite.co/benchmarks), the public document parsing benchmark.
 
 ## Who makes Webcite
 
@@ -48,8 +57,8 @@ Webcite is built by StrategyConnect (StrategyConnect FZCO, Dubai). Marvin and We
 | Component | Import | What it does | Credits |
 |---|---|---|---|
 | `WebciteDocumentConverter` | `haystack_integrations.components.converters.webcite` | PDFs, scans, images, spreadsheets and office files (paths, `ByteStream`s or `https://` URLs) to Markdown `Document`s | Per page, at cost; upload is free |
-| `WebciteWebSearch` | `haystack_integrations.components.websearch.webcite` | Sources for a query as `Document`s (passage as content; URL, title, stance in `meta`) and `links` | 2 per search |
-| `WebciteClaimVerifier` | `haystack_integrations.components.verifiers.webcite` | A verdict per claim, with the citations it rests on as `Document`s | 4 per claim |
+| `WebciteWebSearch` | `haystack_integrations.components.websearch.webcite` | Sources for a query as `Document`s (passage as content; URL, title and, when available, a `deep_link` that opens the passage in `meta`) and `links`. Source search runs no stance analysis | 2 per search |
+| `WebciteClaimVerifier` | `haystack_integrations.components.verifiers.webcite` | A verdict per claim, with the citations it rests on as `Document`s (passage as content; stance, URL, title and, when available, a `deep_link` in `meta`) | 4 per claim |
 
 ## Convert documents to Markdown
 
