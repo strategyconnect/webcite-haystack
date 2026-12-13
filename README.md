@@ -57,7 +57,7 @@ Webcite is built by StrategyConnect (StrategyConnect FZCO, Dubai). Marvin and We
 | Component | Import | What it does | Credits |
 |---|---|---|---|
 | `WebciteDocumentConverter` | `haystack_integrations.components.converters.webcite` | PDFs, scans, images, spreadsheets and office files (paths, `ByteStream`s or `https://` URLs) to Markdown `Document`s | Per page, at cost; upload is free |
-| `WebciteWebSearch` | `haystack_integrations.components.websearch.webcite` | Sources for a query as `Document`s (passage as content; URL, title and, when available, a `deep_link` that opens the passage in `meta`) and `links`. Source search runs no stance analysis | 2 per search |
+| `WebciteWebSearch` | `haystack_integrations.components.websearch.webcite` | Sources for a query as `Document`s (passage as content; URL, title and, when available, a `deep_link` that opens the passage in `meta`) and `links`. For a stance on a claim, use `WebciteClaimVerifier` | 2 per search |
 | `WebciteClaimVerifier` | `haystack_integrations.components.verifiers.webcite` | A verdict per claim, with the citations it rests on as `Document`s (passage as content; stance, URL, title and, when available, a `deep_link` in `meta`) | 4 per claim |
 
 ## Convert documents to Markdown
