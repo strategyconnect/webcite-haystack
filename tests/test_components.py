@@ -115,3 +115,13 @@ def test_token_secret_builds_a_client() -> None:
     search = WebciteWebSearch(api_key=Secret.from_token("webcite_test"))
     search.warm_up()
     assert search._client is not None
+
+
+def test_citation_document_keeps_the_passage_link() -> None:
+    from haystack_integrations.common.webcite import citation_document
+
+    link = "https://www.nasa.gov/image-article/great-wall/#:~:text=isn%27t%20visible"
+    with_link = citation_document({"url": NASA, "passage": {"text": "p"}, "deep_link": link})
+    assert with_link.meta["deep_link"] == link
+    without = citation_document({"url": NASA, "passage": {"text": "p"}})
+    assert "deep_link" not in without.meta

@@ -33,6 +33,7 @@ def citation_document(citation: Mapping[str, Any]) -> Document:
         "title": citation.get("title"),
         "stance": citation.get("stance"),
         "citation_id": citation.get("id"),
+        "deep_link": citation.get("deep_link"),
         "passage_sha256": bound.get("sha256"),
     }
     return Document(
