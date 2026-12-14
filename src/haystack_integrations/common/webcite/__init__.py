@@ -24,10 +24,15 @@ def citations(response: Mapping[str, Any]) -> list[Mapping[str, Any]]:
     return list(response.get("citations") or [])
 
 
+def page_snippet(citation: Mapping[str, Any]) -> str | None:
+    """The snippet only when read from the page (grounding and fallback snippets are model text)."""
+    return citation.get("snippet") if citation.get("snippet_source") in (None, "fetched") else None
+
+
 def citation_document(citation: Mapping[str, Any]) -> Document:
     """One citation as a Document: the bound source passage as content."""
     bound = citation.get("passage") or {}
-    passage = bound.get("text") or citation.get("snippet")
+    passage = bound.get("text") or page_snippet(citation)
     meta = {
         "url": citation.get("url"),
         "title": citation.get("title"),
