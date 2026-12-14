@@ -125,3 +125,14 @@ def test_citation_document_keeps_the_passage_link() -> None:
     assert with_link.meta["deep_link"] == link
     without = citation_document({"url": NASA, "passage": {"text": "p"}})
     assert "deep_link" not in without.meta
+
+
+def test_model_written_snippet_is_not_used_as_page_text() -> None:
+    from haystack_integrations.common.webcite import citation_document
+
+    verdict = "Claims regarding the revenue are CONFIRMED"
+    unread = {"url": NASA, "title": "10-K", "snippet": verdict, "snippet_source": "grounding"}
+    assert citation_document(unread).content == "10-K"
+    assert citation_document({**unread, "snippet_source": "fallback"}).content == "10-K"
+    read = {**unread, "snippet": "Revenue was $245.1 billion", "snippet_source": "fetched"}
+    assert citation_document(read).content == "Revenue was $245.1 billion"
