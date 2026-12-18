@@ -308,7 +308,7 @@ name = "exceptiongroup"
 version = "1.3.2"
 source = { registry = "https://pypi.org/simple" }
 dependencies = [
-    { name = "typing-extensions", marker = "python_full_version < '3.13'" },
+    { name = "typing-extensions", marker = "python_full_version < '3.11'" },
 ]
 sdist = { url = "https://files.pythonhosted.org/packages/85/ac/f882fe3234606340c8729372da0fb98c634b97a560c9d375d9afea21496b/exceptiongroup-1.3.2.tar.gz", hash = "sha256:ca82e69f0cb535fbde934885744b67669a3efddd50fe7bc00d3398839fcaddec", size = 34687, upload-time = "2026-11-19T22:10:16.815Z" }
 wheels = [
@@ -2315,7 +2315,7 @@ dependencies = [
 
 [[package]]
 name = "webcite-haystack"
-version = "0.1.3"
+version = "0.1.4"
 source = { editable = "." }
 dependencies = [
     { name = "haystack-ai" },
@@ -2332,7 +2332,7 @@ dev = [
 
 [package.metadata]
 requires-dist = [
-    { name = "haystack-ai", specifier = ">=2.9.0,<3.0.0" },
+    { name = "haystack-ai", specifier = ">=2.9.0,<4.0.0" },
     { name = "webcite", git = "https://github.com/strategyconnect/webcite-python?rev=9c144346a111c354fc7d11322bac03d56e6659d1" },
 ]
 

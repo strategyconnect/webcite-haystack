@@ -9,7 +9,10 @@ pip install webcite-haystack
 export WEBCITE_API_KEY=...   # create one at https://webcite.co/api-keys
 ```
 
-Python 3.10 or newer, Haystack 2.x. The key is read through a Haystack `Secret`
+The Free plan costs $0 and includes 100 credits, renewing every 30 days while credits remain:
+enough for 25 claim verifications.
+
+Python 3.10 or newer, Haystack 2.9 or newer, including Haystack 3.x. The key is read through a Haystack `Secret`
 (`Secret.from_env_var("WEBCITE_API_KEY")` by default), so pipelines serialize without it.
 
 ## First call
@@ -108,8 +111,15 @@ make check     # ruff, mypy, pytest
 make build     # wheel and sdist in dist/
 ```
 
-Tests run against recorded API responses in `tests/fixtures` with sockets disabled, so no test
-reaches the network or spends credits.
+Unit tests run against recorded API responses in `tests/fixtures` with sockets disabled, so they
+never reach the network or spend credits.
+
+Live tests in `tests/test_live.py` call the real API and run only when `WEBCITE_API_KEY` is set.
+One run costs about 6.5 credits (a verification, a search and a one-page lite extraction):
+
+```bash
+WEBCITE_API_KEY=... uv run pytest tests/test_live.py
+```
 
 ## Links
 
